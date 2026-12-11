@@ -190,3 +190,41 @@ test("support pages expose the requested email and are linked from every same-la
     }
   }
 });
+
+const releaseDisclosures = {
+  "privacy/local-data": {
+    en: [/Goal Planner/, /approved plans/, /including restorations/, /calculates goal progress on your device/, /saves some progress information/, /exports include these saved records/],
+    ja: [/目標プランナー/, /承認したプラン/, /予算の変更や復元の履歴/, /進捗は端末内で計算/, /進捗情報の一部を保存/, /書き出しに含まれます/],
+  },
+  "privacy/feedback": {
+    en: [/system share sheet/, /user-directed export/, /sensitive financial records/, /app’s cache/],
+    ja: [/システムの共有機能/, /利用者の操作による書き出し/, /機微な家計情報/, /アプリのキャッシュ/],
+  },
+  "privacy/retention": {
+    en: [/attempts to remove/, /abandoned copies/, /If cleanup fails, the app tries again/, /next fresh launch/, /even if you reset or restore/, /recipient or storage provider/],
+    ja: [/削除を試み/, /使われなくなったコピー/, /削除できなかった場合/, /次にアプリを起動し直すまで/, /リセット・復元しても/, /受信者や保存先の提供事業者/],
+  },
+  "privacy/updates": {
+    en: [/random identifier for the app installation/, /failed update identifiers/, /short error message/, /do not upload your financial database/],
+    ja: [/インストールごとに生成されるランダムな識別子/, /起動できなかった更新の識別子/, /短いエラーメッセージ/, /家計データベースは送信しません/],
+  },
+  "terms/features": {
+    en: [/Goal Planner/, /confirms that you no longer have Pro access/, /usual spending pace returns/, /restore eligible budgets/, /preserves changes you made independently/, /saved goal and historical financial records remain/, /checks whether your saved goal can resume/],
+    ja: [/目標プランナー/, /利用資格がなくなったことをMyPayceが確認/, /通常の支出ペースに戻ります/, /対象となる予算/, /ご自身で変更した予算は上書きされず/, /保存した目標と過去の家計記録はそのまま残ります/, /再開できるかをMyPayceが確認/],
+  },
+  "terms/restoration": {
+    en: [/link it to a new anonymous identity/, /does not recreate missing financial records/, /financial backup does not restore purchases or grant Pro access/],
+    ja: [/新しい匿名IDに関連付けられる場合/, /失った家計記録を作り直したり/, /家計バックアップを復元しても、購入やProの利用資格は復元されません/],
+  },
+};
+
+for (const [path, languages] of Object.entries(releaseDisclosures)) {
+  test(`V1 disclosure is present in both languages for ${path}`, () => {
+    const [page, id] = path.split("/");
+    for (const [language, patterns] of Object.entries(languages)) {
+      const section = translations[language].pages[page].sections.find((item) => item.id === id);
+      assert.ok(section, `${language}/${path} exists`);
+      for (const pattern of patterns) assert.match(section.html, pattern, `${language}/${path}`);
+    }
+  });
+}

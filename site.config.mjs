@@ -4,5 +4,5 @@ export const site = {
   basePath: "/mypayce-legal/",
   contact: "kaiomote10+MyPayce@gmail.com",
   effectiveDate: "2026-11-01",
-  auditedAppCommit: "8292e496c6e0ef2805a139614e98c5b95327f383",
+  auditedAppCommit: "51eb92714eac0ed34267215bbafe8122b952afec",
 };

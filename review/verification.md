@@ -1,5 +1,9 @@
 # Verification evidence
 
+## V1 copy review — December 12, 2026
+
+Audited application commit `51eb92714eac0ed34267215bbafe8122b952afec`. The static generator regenerated the EN/JA Privacy and Terms pages, and all generated pages matched their sources. All **54 Node tests passed**, including checks for equivalent bilingual V1 disclosures and existing commercial terms. The local diff is for owner review before publication. Native, dashboard and rendered visual verification remain open.
+
 ## Publication record — October 28, 2026
 
 The owner subsequently explicitly authorized merging PR #1 and enabling GitHub Pages for live review. The reviewed commit was merged to main as `9ad9a91f03e311e282974d50f4bfa0c20f595d68`. Pages serves **main /docs**, with HTTPS enforced, at https://kaiomote.github.io/mypayce-legal/.
